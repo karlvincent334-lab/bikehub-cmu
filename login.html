@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Log in — BikeHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --blue-dark: #1a3a6c;
+      --blue-mid: #1565C0;
+      --blue-light: #378ADD;
+      --blue-pale: #E6F1FB;
+      --green-pale: #E1F5EE;
+      --green-dark: #085041;
+      --text: #111827;
+      --text-secondary: #6B7280;
+      --border: #E5E7EB;
+      --bg: #F9FAFB;
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    a { text-decoration: none; color: inherit; }
+
+    .auth-layout { display: flex; min-height: 100vh; }
+
+    /* Left brand panel */
+    .auth-brand {
+      flex: 1;
+      background: linear-gradient(145deg, #0f2548 0%, #1565C0 55%, #1a3a6c 100%);
+      padding: 56px 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .auth-brand::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+      pointer-events: none;
+    }
+    .auth-brand::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; left: -50px;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: rgba(55,138,221,0.1);
+      pointer-events: none;
+    }
+
+    .brand-logo { display: flex; align-items: center; gap: 10px; position: relative; z-index: 1; }
+    .brand-logo svg { width: 36px; height: 36px; }
+    .brand-name { font-size: 22px; font-weight: 600; }
+    .brand-name .b1 { color: #5BB8F5; }
+    .brand-name .b2 { color: white; }
+
+    .brand-content { position: relative; z-index: 1; }
+    .brand-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8);
+      font-size: 12px; padding: 5px 14px; border-radius: 20px;
+      margin-bottom: 28px; border: 1px solid rgba(255,255,255,0.15);
+    }
+    .brand-tag-dot { width: 6px; height: 6px; border-radius: 50%; background: #5BB8F5; }
+    .brand-headline {
+      font-family: 'DM Serif Display', serif;
+      font-size: 42px; color: white; line-height: 1.12; margin-bottom: 20px;
+    }
+    .brand-headline em { color: #5BB8F5; font-style: normal; }
+    .brand-sub { font-size: 15px; color: rgba(255,255,255,0.62); line-height: 1.72; max-width: 360px; }
+
+    .brand-stats { display: flex; gap: 36px; position: relative; z-index: 1; }
+    .brand-stat-num { font-family: 'DM Serif Display', serif; font-size: 28px; color: #5BB8F5; }
+    .brand-stat-label { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 3px; }
+
+    /* Right form panel */
+    .auth-form-wrap {
+      width: 500px;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 52px 48px;
+    }
+    .auth-form-inner { width: 100%; max-width: 368px; }
+    .form-title { font-family: 'DM Serif Display', serif; font-size: 32px; color: var(--text); margin-bottom: 8px; }
+    .form-sub { font-size: 14px; color: var(--text-secondary); margin-bottom: 32px; line-height: 1.5; }
+    .form-sub a { color: var(--blue-mid); font-weight: 500; }
+    .form-sub a:hover { text-decoration: underline; }
+
+    .form-group { margin-bottom: 20px; }
+    .form-label { display: block; font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+    .form-input {
+      width: 100%; padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 14px; font-family: 'DM Sans', sans-serif;
+      color: var(--text); background: var(--bg);
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+    .form-input:focus {
+      border-color: var(--blue-light);
+      box-shadow: 0 0 0 3px rgba(55,138,221,0.12);
+      background: white;
+    }
+    .form-input::placeholder { color: #9CA3AF; }
+
+    .form-row-between { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .forgot-link { font-size: 13px; color: var(--blue-mid); cursor: pointer; }
+    .forgot-link:hover { text-decoration: underline; }
+
+    .submit-btn {
+      width: 100%; padding: 13px 24px;
+      background: var(--blue-dark); color: white;
+      border: none; border-radius: 30px;
+      font-size: 15px; font-weight: 600; font-family: 'DM Sans', sans-serif;
+      cursor: pointer; transition: background .2s, transform .15s;
+      margin-top: 8px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .submit-btn:hover:not(:disabled) { background: var(--blue-mid); }
+    .submit-btn:active:not(:disabled) { transform: scale(0.99); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .alert {
+      padding: 12px 16px; border-radius: var(--radius-sm);
+      font-size: 14px; margin-bottom: 20px; display: none; line-height: 1.5;
+    }
+    .alert.show { display: block; }
+    .alert-error { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+    .alert-success { background: var(--green-pale); color: var(--green-dark); border: 1px solid #A7F3D0; }
+
+    .back-home { text-align: center; margin-top: 28px; font-size: 13px; color: var(--text-secondary); }
+    .back-home a { color: var(--blue-mid); font-weight: 500; }
+    .back-home a:hover { text-decoration: underline; }
+
+    .spinner {
+      width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,0.35);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      display: none;
+    }
+    .submit-btn.loading .spinner { display: block; }
+    .submit-btn.loading .btn-text { display: none; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 900px) {
+      .auth-brand { display: none; }
+      .auth-form-wrap { width: 100%; padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-layout">
+    <div class="auth-brand">
+      <a href="/" class="brand-logo">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="9" cy="25" r="6.5" stroke="#5BB8F5" stroke-width="2" fill="none"/>
+          <circle cx="27" cy="25" r="6.5" stroke="#5BB8F5" stroke-width="2" fill="none"/>
+          <path d="M9 25L17 11h4l3 8" stroke="#5BB8F5" stroke-width="2" stroke-linejoin="round" fill="none"/>
+          <path d="M17 11l10 14" stroke="#5BB8F5" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M14 18h8" stroke="#5BB8F5" stroke-width="2"/>
+          <circle cx="24" cy="11" r="2" fill="#5BB8F5"/>
+        </svg>
+        <span class="brand-name"><span class="b1">Bike</span><span class="b2">Hub</span></span>
+      </a>
+
+      <div class="brand-content">
+        <div class="brand-tag"><span class="brand-tag-dot"></span> CMU Bukidnon's Bike Marketplace</div>
+        <h1 class="brand-headline">Welcome<br/>back to<br/><em>BikeHub</em></h1>
+        <p class="brand-sub">Connect with verified sellers, discover the perfect ride, and trade with confidence in your local cycling community.</p>
+      </div>
+
+      <div class="brand-stats">
+        <div class="brand-stat">
+          <div class="brand-stat-num">1,200+</div>
+          <div class="brand-stat-label">Active Listings</div>
+        </div>
+        <div class="brand-stat">
+          <div class="brand-stat-num">480+</div>
+          <div class="brand-stat-label">Verified Sellers</div>
+        </div>
+        <div class="brand-stat">
+          <div class="brand-stat-num">94%</div>
+          <div class="brand-stat-label">Avg Trust Score</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-form-wrap">
+      <div class="auth-form-inner" id="form-container">
+        <h2 class="form-title">Log in</h2>
+        <p class="form-sub">Don't have an account? <a href="/signup.html">Sign up free</a></p>
+
+        <div id="alert-error" class="alert alert-error"></div>
+        <div id="alert-success" class="alert alert-success"></div>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label class="form-label" for="email">Email address</label>
+            <input class="form-input" type="email" id="email" name="email"
+              placeholder="you@example.com" required autocomplete="email"/>
+          </div>
+          <div class="form-group">
+            <div class="form-row-between">
+              <label class="form-label" for="password">Password</label>
+              <span class="forgot-link" id="forgot-link">Forgot password?</span>
+            </div>
+            <input class="form-input" type="password" id="password" name="password"
+              placeholder="••••••••" required autocomplete="current-password"/>
+          </div>
+          <button type="submit" class="submit-btn" id="submit-btn">
+            <span class="btn-text">Log in</span>
+            <div class="spinner"></div>
+          </button>
+        </form>
+
+        <div class="back-home"><a href="/">Back to BikeHub</a></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/login.js"></script>
+</body>
+</html>

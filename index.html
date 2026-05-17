@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BikeHub — Connect. Trade. Ride.</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --blue-dark: #1a3a6c;
+      --blue-mid: #1565C0;
+      --blue-light: #378ADD;
+      --blue-pale: #E6F1FB;
+      --green-pale: #E1F5EE;
+      --green-dark: #085041;
+      --orange: #D85A30;
+      --yellow-pale: #FAEEDA;
+      --purple-pale: #EEEDFE;
+      --text: #111827;
+      --text-secondary: #6B7280;
+      --border: #E5E7EB;
+      --bg: #F9FAFB;
+      --white: #ffffff;
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); }
+    a { text-decoration: none; color: inherit; }
+
+    /* NAV */
+    nav {
+      background: var(--blue-dark);
+      padding: 0 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; position: sticky; top: 0; z-index: 100;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; }
+    .nav-logo svg { width: 36px; height: 36px; }
+    .nav-brand { font-size: 20px; font-weight: 600; }
+    .nav-brand .blue { color: #5BB8F5; }
+    .nav-brand .white { color: white; }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { font-size: 14px; color: rgba(255,255,255,0.7); transition: color .2s; }
+    .nav-links a:hover { color: white; }
+    .nav-cta { display: flex; gap: 10px; }
+    .btn-ghost { padding: 8px 18px; border: 1px solid rgba(255,255,255,0.3); border-radius: 30px; color: white; font-size: 13px; font-family: 'DM Sans',sans-serif; cursor: pointer; background: transparent; transition: all .2s; }
+    .btn-ghost:hover { background: rgba(255,255,255,0.1); }
+    .btn-primary { padding: 8px 20px; background: var(--blue-light); border: none; border-radius: 30px; color: white; font-size: 13px; font-family: 'DM Sans',sans-serif; cursor: pointer; transition: all .2s; }
+    .btn-primary:hover { background: #2a7ac9; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, #1565C0 60%, #1a3a6c 100%);
+      padding: 80px 40px 60px;
+      display: flex; align-items: center; justify-content: space-between; gap: 40px;
+      overflow: hidden; position: relative;
+    }
+    .hero::after {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(55,138,221,0.15) 0%, transparent 60%);
+    }
+    .hero-text { max-width: 480px; position: relative; z-index: 1; }
+    .hero-tag { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); font-size: 12px; padding: 5px 12px; border-radius: 20px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.15); }
+    .hero-tag span { width: 6px; height: 6px; border-radius: 50%; background: #5BB8F5; }
+    .hero-text h1 { font-family: 'DM Serif Display', serif; font-size: 52px; color: white; line-height: 1.1; margin-bottom: 18px; }
+    .hero-text h1 em { color: #5BB8F5; font-style: normal; }
+    .hero-text p { font-size: 16px; color: rgba(255,255,255,0.7); line-height: 1.7; margin-bottom: 32px; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-btn-main { padding: 14px 28px; background: white; color: var(--blue-dark); border: none; border-radius: 30px; font-size: 14px; font-weight: 600; font-family: 'DM Sans',sans-serif; cursor: pointer; transition: all .2s; }
+    .hero-btn-main:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+    .hero-btn-sec { padding: 14px 28px; background: rgba(255,255,255,0.12); color: white; border: 1px solid rgba(255,255,255,0.3); border-radius: 30px; font-size: 14px; font-family: 'DM Sans',sans-serif; cursor: pointer; transition: all .2s; }
+    .hero-btn-sec:hover { background: rgba(255,255,255,0.2); }
+    .hero-phones { display: flex; gap: 16px; align-items: flex-end; position: relative; z-index: 1; flex-shrink: 0; }
+    .phone-mockup {
+      width: 180px; border-radius: 28px; border: 2px solid rgba(255,255,255,0.2);
+      background: white; overflow: hidden; box-shadow: 0 24px 48px rgba(0,0,0,0.3);
+    }
+    .phone-mockup.lifted { transform: translateY(-20px); }
+    .phone-status { background: var(--blue-dark); padding: 4px 12px; display: flex; justify-content: space-between; }
+    .phone-status span { color: white; font-size: 8px; }
+    .phone-topbar { background: var(--blue-dark); padding: 7px 12px 10px; display: flex; align-items: center; justify-content: space-between; }
+    .phone-topbar-title { font-size: 12px; font-weight: 500; color: white; }
+    .phone-topbar-loc { font-size: 9px; color: rgba(255,255,255,0.7); text-align: center; display: flex; align-items: center; justify-content: center; gap: 2px; }
+    .phone-hero-img { background: #daeaf7; padding: 10px 12px 8px; display: flex; justify-content: center; }
+    .phone-tabs { display: flex; gap: 6px; padding: 8px 10px; }
+    .phone-tab { font-size: 9px; padding: 4px 10px; border-radius: 14px; border: 0.5px solid #ddd; color: #888; }
+    .phone-tab.active { background: var(--blue-dark); color: white; border-color: var(--blue-dark); }
+    .phone-items { padding: 0 10px 8px; }
+    .phone-item { display: flex; align-items: center; gap: 7px; padding: 6px 7px; border: 0.5px solid #eee; border-radius: 8px; margin-bottom: 5px; }
+    .phone-thumb { width: 30px; height: 30px; background: var(--blue-pale); border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .phone-item-name { font-size: 9px; font-weight: 500; color: #222; }
+    .phone-item-sub { font-size: 8px; color: #888; }
+    .phone-item-price { font-size: 10px; font-weight: 600; color: var(--blue-dark); margin-left: auto; }
+    .phone-nav { background: white; border-top: 0.5px solid #eee; padding: 5px 0 2px; display: flex; justify-content: space-around; }
+    .phone-nav-item { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+    .phone-nav-label { font-size: 7px; color: #888; }
+    .phone-nav-center { width: 28px; height: 28px; border-radius: 50%; background: var(--blue-dark); display: flex; align-items: center; justify-content: center; margin-top: -12px; border: 2px solid white; }
+
+    /* STATS */
+    .stats { background: white; padding: 40px; display: flex; justify-content: center; gap: 0; border-bottom: 1px solid var(--border); }
+    .stat-item { text-align: center; padding: 0 48px; border-right: 1px solid var(--border); }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: 'DM Serif Display', serif; font-size: 36px; color: var(--blue-dark); }
+    .stat-label { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+
+    /* FEATURES */
+    .features { padding: 80px 40px; }
+    .section-header { text-align: center; margin-bottom: 56px; }
+    .section-tag { display: inline-block; background: var(--blue-pale); color: var(--blue-mid); font-size: 12px; font-weight: 500; padding: 4px 14px; border-radius: 20px; margin-bottom: 14px; }
+    .section-title { font-family: 'DM Serif Display', serif; font-size: 38px; color: var(--text); margin-bottom: 12px; }
+    .section-sub { font-size: 15px; color: var(--text-secondary); max-width: 480px; margin: 0 auto; line-height: 1.6; }
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1100px; margin: 0 auto; }
+    .feature-card { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; transition: all .2s; }
+    .feature-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.08); transform: translateY(-3px); }
+    .feature-icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+    .feature-title { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+    .feature-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+    /* LISTINGS */
+    .listings { padding: 80px 40px; background: white; }
+    .listings-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1100px; margin: 0 auto 32px; }
+    .listing-card { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: all .2s; background: white; }
+    .listing-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.08); transform: translateY(-3px); }
+    .listing-img { height: 140px; display: flex; align-items: center; justify-content: center; }
+    .listing-body { padding: 14px; }
+    .listing-name { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .listing-meta { font-size: 12px; color: var(--text-secondary); margin-bottom: 10px; }
+    .listing-bottom { display: flex; align-items: center; justify-content: space-between; }
+    .listing-price { font-size: 16px; font-weight: 700; color: var(--blue-dark); }
+    .listing-badge { font-size: 10px; padding: 3px 8px; border-radius: 8px; font-weight: 500; }
+    .badge-green { background: var(--green-pale); color: var(--green-dark); }
+    .badge-blue { background: var(--blue-pale); color: var(--blue-mid); }
+    .seller-row { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+    .seller-avatar { width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 8px; font-weight: 600; }
+    .seller-name { font-size: 11px; color: var(--text-secondary); }
+    .verified-badge { display: inline-flex; align-items: center; gap: 2px; background: var(--blue-pale); color: var(--blue-mid); font-size: 9px; padding: 1px 6px; border-radius: 8px; font-weight: 500; }
+    .listings-cta { text-align: center; }
+
+    /* HOW IT WORKS */
+    .how { padding: 80px 40px; background: var(--blue-dark); }
+    .how .section-title { color: white; }
+    .how .section-sub { color: rgba(255,255,255,0.6); }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; max-width: 1000px; margin: 0 auto; }
+    .step { text-align: center; }
+    .step-num { width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; color: #5BB8F5; margin: 0 auto 16px; }
+    .step-title { font-size: 15px; font-weight: 600; color: white; margin-bottom: 8px; }
+    .step-desc { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+    /* VERIFIED */
+    .verified-section { padding: 80px 40px; }
+    .verified-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .verified-text h2 { font-family: 'DM Serif Display', serif; font-size: 36px; margin-bottom: 16px; }
+    .verified-text p { font-size: 15px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 24px; }
+    .trust-card { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 12px; display: flex; align-items: center; gap: 14px; transition: all .2s; }
+    .trust-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+    .trust-avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; flex-shrink: 0; }
+    .trust-info { flex: 1; }
+    .trust-name { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+    .trust-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+    .trust-stats { display: flex; gap: 12px; margin-top: 5px; }
+    .trust-stat { font-size: 11px; color: var(--text-secondary); }
+    .trust-stat b { color: var(--text); }
+    .trust-score-wrap { text-align: right; }
+    .trust-score { font-size: 22px; font-weight: 700; color: var(--blue-dark); }
+    .trust-score-label { font-size: 10px; color: var(--text-secondary); }
+    .trust-bar-wrap { margin-top: 4px; }
+    .trust-bar-track { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; width: 60px; }
+    .trust-bar-fill { height: 4px; background: var(--blue-light); border-radius: 2px; }
+
+    /* SMART PRICING */
+    .pricing-section { padding: 80px 40px; background: white; }
+    .pricing-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .price-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 12px; }
+    .price-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+    .price-item-name { font-size: 14px; font-weight: 600; }
+    .price-item-sub { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+    .price-amount { font-size: 22px; font-weight: 700; color: var(--blue-dark); }
+    .price-original { font-size: 12px; color: var(--text-secondary); text-decoration: line-through; }
+    .price-range-wrap { margin-bottom: 8px; }
+    .price-range-labels { display: flex; justify-content: space-between; font-size: 10px; color: var(--text-secondary); margin-bottom: 4px; }
+    .price-track { height: 5px; background: var(--border); border-radius: 3px; position: relative; }
+    .price-fill { height: 5px; background: var(--blue-light); border-radius: 3px; position: absolute; }
+    .price-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--blue-dark); border: 2px solid white; position: absolute; top: -4px; box-shadow: 0 1px 4px rgba(0,0,0,0.2); }
+    .price-insight { font-size: 11px; padding: 5px 10px; border-radius: 8px; margin-top: 8px; font-weight: 500; }
+    .insight-good { background: var(--green-pale); color: var(--green-dark); }
+    .insight-warn { background: var(--yellow-pale); color: #854F0B; }
+    .insight-best { background: var(--green-pale); color: var(--green-dark); }
+
+    /* CTA */
+    .cta { padding: 80px 40px; background: linear-gradient(135deg, var(--blue-dark), #1565C0); text-align: center; }
+    .cta h2 { font-family: 'DM Serif Display', serif; font-size: 40px; color: white; margin-bottom: 16px; }
+    .cta p { font-size: 16px; color: rgba(255,255,255,0.7); max-width: 440px; margin: 0 auto 32px; line-height: 1.6; }
+    .cta-btns { display: flex; gap: 12px; justify-content: center; }
+
+    /* FOOTER */
+    footer { background: #0f2348; padding: 40px; display: flex; align-items: center; justify-content: space-between; }
+    .footer-logo { font-size: 18px; font-weight: 600; }
+    .footer-logo .blue { color: #5BB8F5; }
+    .footer-logo .white { color: white; }
+    .footer-tagline { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 4px; }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-size: 13px; color: rgba(255,255,255,0.5); transition: color .2s; }
+    .footer-links a:hover { color: white; }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,0.3); }
+
+    @media (max-width: 900px) {
+      .hero { flex-direction: column; padding: 48px 20px; }
+      .hero-phones { justify-content: center; }
+      .features-grid, .listings-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .verified-inner, .pricing-inner { grid-template-columns: 1fr; }
+      .stats { flex-wrap: wrap; }
+      .stat-item { border-right: none; padding: 16px 24px; }
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      footer { flex-direction: column; gap: 20px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <svg viewBox="0 0 36 36" fill="none">
+      <circle cx="18" cy="18" r="17" stroke="#378ADD" stroke-width="2"/>
+      <circle cx="10" cy="24" r="5" stroke="white" stroke-width="1.5"/>
+      <circle cx="26" cy="24" r="5" stroke="white" stroke-width="1.5"/>
+      <path d="M10 24L13.5 14h9L26 24M13.5 14l3-4h7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M17 28.5c0-1 .9-1.8 2-1.8s2 .8 2 1.8" stroke="#5BB8F5" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+    <div class="nav-brand"><span class="blue">Bike</span><span class="white">Hub</span></div>
+  </div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#listings">Listings</a>
+    <a href="#verified">Verified</a>
+    <a href="#pricing">Smart Pricing</a>
+    <a href="#how">How it works</a>
+  </div>
+  <div class="nav-cta">
+    <a id="nav-login-btn" href="/login.html" class="btn-ghost" style="display:inline-flex;align-items:center;">Log in</a>
+    <a id="nav-signup-btn" href="/signup.html" class="btn-primary" style="display:inline-flex;align-items:center;">Sign up free</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-tag"><span></span> Now live in CMU, Bukidnon</div>
+    <h1>Connect.<br/><em>Trade.</em><br/>Ride.</h1>
+    <p>BikeHub matches custom-built bikes with local riders. Buy, sell, and discover bikes and components from verified sellers near you.</p>
+    <div class="hero-btns">
+      <button class="hero-btn-main">Browse listings</button>
+      <button class="hero-btn-sec">Sell your bike</button>
+    </div>
+  </div>
+  <div class="hero-phones">
+    <div class="phone-mockup">
+      <div class="phone-status"><span>9:41</span><span>●●● WiFi</span></div>
+      <div class="phone-topbar" style="flex-direction:column;align-items:center;gap:1px;padding:6px 12px 10px">
+        <div style="font-size:8px;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:2px">
+          <svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M4 1C2.9 1 2 1.9 2 3c0 1.8 2 4 2 4s2-2.2 2-4c0-1.1-.9-2-2-2z" fill="rgba(255,255,255,0.6)"/></svg>
+          CMU, Bukidnon
+        </div>
+        <div style="font-size:12px;font-weight:600;color:white">BikeHub</div>
+      </div>
+      <div class="phone-hero-img">
+        <svg width="148" height="70" viewBox="0 0 148 70" fill="none">
+          <circle cx="35" cy="50" r="17" stroke="#D85A30" stroke-width="2.5"/>
+          <circle cx="35" cy="50" r="5" fill="#D85A30"/>
+          <circle cx="113" cy="50" r="17" stroke="#D85A30" stroke-width="2.5"/>
+          <circle cx="113" cy="50" r="5" fill="#D85A30"/>
+          <path d="M35 50L50 22h44l14 28" stroke="#185FA5" stroke-width="2" stroke-linecap="round"/>
+          <path d="M50 22l10-13h22" stroke="#185FA5" stroke-width="2" stroke-linecap="round"/>
+          <path d="M72 9l8 0" stroke="#185FA5" stroke-width="3" stroke-linecap="round"/>
+          <path d="M94 22l8-13" stroke="#185FA5" stroke-width="2" stroke-linecap="round"/>
+          <path d="M100 9l12 0" stroke="#185FA5" stroke-width="3" stroke-linecap="round"/>
+          <path d="M50 22l-6 0" stroke="#185FA5" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="phone-tabs">
+        <div class="phone-tab active">Custom bikes</div>
+        <div class="phone-tab">Local rider</div>
+      </div>
+      <div class="phone-items" style="padding:0 10px 10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-size:10px;font-weight:600">Bike components</span><span style="font-size:9px;color:#378ADD">View all</span></div>
+        <div class="phone-item">
+          <div class="phone-thumb"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="4" cy="12" r="3" stroke="#185FA5" stroke-width="1.2"/><circle cx="12" cy="12" r="3" stroke="#185FA5" stroke-width="1.2"/><path d="M4 12L6 6h4l2 6M6 6l1.5-2h4" stroke="#185FA5" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+          <div><div class="phone-item-name">Bike component 1</div><div class="phone-item-sub">Listing</div></div>
+          <div class="phone-item-price">₱14,200</div>
+        </div>
+        <div class="phone-item">
+          <div class="phone-thumb"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="3" y="7" width="10" height="5" rx="1.5" stroke="#185FA5" stroke-width="1.2"/><path d="M5 7V6a3 3 0 016 0v1" stroke="#185FA5" stroke-width="1.2"/></svg></div>
+          <div><div class="phone-item-name">Bike component 2</div><div class="phone-item-sub">Listing</div></div>
+          <div class="phone-item-price">₱19,500</div>
+        </div>
+        <div class="phone-item">
+          <div class="phone-thumb"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="3.5" stroke="#185FA5" stroke-width="1.2"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2" stroke="#185FA5" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+          <div><div class="phone-item-name">Bike component 3</div><div class="phone-item-sub">Listing</div></div>
+          <div class="phone-item-price">₱8,750</div>
+        </div>
+      </div>
+      <div class="phone-nav">
+        <div class="phone-nav-item"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6L6 2l4 4" stroke="#1a3a6c" stroke-width="1.1"/><rect x="3" y="6" width="6" height="4" rx="0.8" stroke="#1a3a6c" stroke-width="1.1"/></svg><div class="phone-nav-label" style="color:#1a3a6c">Home</div></div>
+        <div class="phone-nav-item"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="4.5" r="2" stroke="#888" stroke-width="1.1"/><path d="M2 10c0-2 1.8-3.5 4-3.5s4 1.5 4 3.5" stroke="#888" stroke-width="1.1" stroke-linecap="round"/></svg><div class="phone-nav-label">Profile</div></div>
+        <div class="phone-nav-item"><div class="phone-nav-center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="4" cy="10" r="2.5" stroke="white" stroke-width="1.2"/><circle cx="10" cy="10" r="2.5" stroke="white" stroke-width="1.2"/><path d="M4 10L6 5h2l2 5M6 5l1-2h3" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg></div><div class="phone-nav-label" style="color:#1a3a6c">Bikes</div></div>
+        <div class="phone-nav-item"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 3h8M2 6h6M2 9h7" stroke="#888" stroke-width="1.1" stroke-linecap="round"/></svg><div class="phone-nav-label">Feed</div></div>
+        <div class="phone-nav-item"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1.5L7.4 4.5H11L8.5 6.8l1 3.7L6 8.5l-3.5 2 1-3.7L1 4.5h3.6z" stroke="#888" stroke-width="1.1" stroke-linejoin="round"/></svg><div class="phone-nav-label">Explore</div></div>
+      </div>
+    </div>
+
+    <div class="phone-mockup lifted">
+      <div class="phone-status" style="background:#1565C0"><span>9:41</span><span>●●● WiFi</span></div>
+      <div class="phone-topbar" style="background:#1565C0;padding:7px 12px 10px">
+        <div style="width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 5L5 1l4 4" stroke="white" stroke-width="1"/><rect x="2" y="5" width="6" height="4" rx="0.8" stroke="white" stroke-width="1"/></svg></div>
+        <span style="font-size:11px;font-weight:600;color:white">Profile</span>
+        <div style="width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="2" r="1" fill="white"/><circle cx="5" cy="5" r="1" fill="white"/><circle cx="5" cy="8" r="1" fill="white"/></svg></div>
+      </div>
+      <div style="background:#1565C0;padding:0 12px 14px;display:flex;flex-direction:column;align-items:center">
+        <div style="width:48px;height:48px;border-radius:50%;background:#B5D4F4;border:2.5px solid white;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#0C447C">JS</div>
+        <div style="font-size:11px;font-weight:600;color:white;margin-top:6px">Janer Smith</div>
+        <div style="font-size:9px;color:rgba(255,255,255,0.65)">@ss.bikehub.com</div>
+        <div style="display:flex;gap:0;margin-top:8px;background:rgba(255,255,255,0.15);border-radius:14px;padding:2px">
+          <div style="font-size:8px;color:white;background:white;color:#1565C0;font-weight:600;padding:3px 8px;border-radius:12px">Profile</div>
+          <div style="font-size:8px;color:rgba(255,255,255,0.7);padding:3px 8px">Following</div>
+          <div style="font-size:8px;color:rgba(255,255,255,0.7);padding:3px 8px">Friends</div>
+        </div>
+      </div>
+      <div style="padding:10px 12px">
+        <div style="background:#f5f7fa;border-radius:8px;padding:8px 10px;display:flex;align-items:center;gap:7px;margin-bottom:10px">
+          <div style="width:26px;height:26px;background:#E6F1FB;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="3.5" cy="10" r="2.5" stroke="#185FA5" stroke-width="1.1"/><circle cx="10.5" cy="10" r="2.5" stroke="#185FA5" stroke-width="1.1"/><path d="M3.5 10L5.5 5h3l2 5M5.5 5l1.5-2h3.5" stroke="#185FA5" stroke-width="1.1" stroke-linecap="round"/></svg></div>
+          <div style="font-size:9px;color:#333;flex:1;line-height:1.3">Matches custom-built bikes with local riders</div>
+          <span style="font-size:11px;color:#888">›</span>
+        </div>
+        <div style="font-size:10px;font-weight:600;margin-bottom:7px">User profile</div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:0.5px solid #eee">
+          <div style="width:28px;height:28px;border-radius:50%;background:#E6F1FB;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;color:#0C447C">JS</div>
+          <div style="flex:1"><div style="font-size:10px;font-weight:500">Janer Smith</div><div style="font-size:9px;color:#888">@jasniesmith.com</div></div>
+          <div style="font-size:9px;color:#aaa">27 hrs</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0">
+          <div style="width:28px;height:28px;border-radius:50%;background:#E1F5EE;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;color:#085041">MS</div>
+          <div style="flex:1"><div style="font-size:10px;font-weight:500">Marax Smith</div><div style="font-size:9px;color:#888">@maraxsmith.com</div></div>
+          <div style="font-size:9px;color:#aaa">37 hrs</div>
+        </div>
+      </div>
+      <div class="phone-nav">
+        <div class="phone-nav-item"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6L6 2l4 4" stroke="#888" stroke-width="1.1"/><rect x="3" y="6" width="6" height="4" rx="0.8" stroke="#888" stroke-width="1.1"/></svg><div class="phone-nav-label">Home</div></div>
+        <div class="phone-nav-item"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="4.5" r="2" stroke="#1565C0" stroke-width="1.1"/><path d="M2 10c0-2 1.8-3.5 4-3.5s4 1.5 4 3.5" stroke="#1565C0" stroke-width="1.1" stroke-linecap="round"/></svg><div class="phone-nav-label" style="color:#1565C0">Profile</div></div>
+        <div class="phone-nav-item"><div class="phone-nav-center" style="background:#1565C0"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="4" cy="10" r="2.5" stroke="white" stroke-width="1.2"/><circle cx="10" cy="10" r="2.5" stroke="white" stroke-width="1.2"/><path d="M4 10L6 5h2l2 5M6 5l1-2h3" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg></div><div class="phone-nav-label">Bikes</div></div>
+        <div class="phone-nav-item"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 3h8M2 6h6M2 9h7" stroke="#888" stroke-width="1.1" stroke-linecap="round"/></svg><div class="phone-nav-label">Feed</div></div>
+        <div class="phone-nav-item"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1.5L7.4 4.5H11L8.5 6.8l1 3.7L6 8.5l-3.5 2 1-3.7L1 4.5h3.6z" stroke="#888" stroke-width="1.1" stroke-linejoin="round"/></svg><div class="phone-nav-label">Explore</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat-item"><div class="stat-num">1,200+</div><div class="stat-label">Bike listings</div></div>
+  <div class="stat-item"><div class="stat-num">480+</div><div class="stat-label">Verified sellers</div></div>
+  <div class="stat-item"><div class="stat-num">94%</div><div class="stat-label">Avg. trust score</div></div>
+  <div class="stat-item"><div class="stat-num">CMU</div><div class="stat-label">Serving Bukidnon</div></div>
+</section>
+
+<section class="features" id="features">
+  <div class="section-header">
+    <div class="section-tag">Key features</div>
+    <h2 class="section-title">Everything you need to buy &amp; sell</h2>
+    <p class="section-sub">BikeHub is built for the local cycling community — safe, smart, and simple.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#E6F1FB">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 2L15 9H22L16.5 13.5 18.5 21 13 17 7.5 21 9.5 13.5 4 9H11z" stroke="#185FA5" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="feature-title">Verified accounts</div>
+      <div class="feature-desc">Every seller goes through our trust verification process so you know exactly who you're trading with.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#E1F5EE">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 3v20M6 8h10a4 4 0 010 8H6" stroke="#0F6E56" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </div>
+      <div class="feature-title">Smart pricing</div>
+      <div class="feature-desc">AI-powered price suggestions based on real market data help you get the fairest deal every time.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#EEEDFE">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="11" cy="11" r="7" stroke="#534AB7" stroke-width="1.8"/><path d="M16.5 16.5L22 22" stroke="#534AB7" stroke-width="1.8" stroke-linecap="round"/><path d="M8 11h6M11 8v6" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="feature-title">Personalized search</div>
+      <div class="feature-desc">Smart filters and AI-powered matching surface the exact bikes and parts that fit your preferences and budget.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#FAECE7">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 3C8.6 3 5 6.6 5 11c0 6.5 8 13 8 13s8-6.5 8-13c0-4.4-3.6-8-8-8z" stroke="#993C1D" stroke-width="1.8"/><circle cx="13" cy="11" r="3" stroke="#993C1D" stroke-width="1.8"/></svg>
+      </div>
+      <div class="feature-title">Near you</div>
+      <div class="feature-desc">Find listings from sellers in CMU, Bukidnon and the surrounding area so meetups are safe and convenient.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#FAEEDA">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="4" y="6" width="18" height="14" rx="3" stroke="#854F0B" stroke-width="1.8"/><path d="M4 10h18" stroke="#854F0B" stroke-width="1.8"/><path d="M9 15h8" stroke="#854F0B" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="feature-title">Secure trading</div>
+      <div class="feature-desc">Protected listings, review system, and transparent transaction history make every deal worry-free.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#E6F1FB">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="9" cy="18" r="5" stroke="#185FA5" stroke-width="1.8"/><circle cx="19" cy="18" r="5" stroke="#185FA5" stroke-width="1.8"/><path d="M9 18L12 9h5l2 9M12 9l2-4h5" stroke="#185FA5" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </div>
+      <div class="feature-title">Custom bike builder</div>
+      <div class="feature-desc">Build your dream bike part by part — match custom builds with local riders looking for exactly your specs.</div>
+    </div>
+  </div>
+</section>
+
+<section class="listings" id="listings">
+  <div class="section-header">
+    <div class="section-tag">Browse listings</div>
+    <h2 class="section-title">Featured near CMU, Bukidnon</h2>
+    <p class="section-sub">Fresh listings from verified sellers in your area.</p>
+  </div>
+  <div class="listings-grid">
+    <div class="listing-card">
+      <div class="listing-img" style="background:#E6F1FB">
+        <svg width="100" height="80" viewBox="0 0 100 80" fill="none"><circle cx="22" cy="58" r="18" stroke="#185FA5" stroke-width="2.5"/><circle cx="22" cy="58" r="5" fill="#185FA5"/><circle cx="78" cy="58" r="18" stroke="#185FA5" stroke-width="2.5"/><circle cx="78" cy="58" r="5" fill="#185FA5"/><path d="M22 58L36 24h28l14 34" stroke="#185FA5" stroke-width="2" stroke-linecap="round"/><path d="M36 24l10-14h18" stroke="#185FA5" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="listing-body">
+        <div class="seller-row">
+          <div class="seller-avatar" style="background:#E6F1FB;color:#0C447C">JS</div>
+          <div class="seller-name">Janer Smith</div>
+          <span class="verified-badge"><svg width="7" height="7" viewBox="0 0 7 7" fill="none"><path d="M1 3.5l2 2 3-3" stroke="#185FA5" stroke-width="1.1" stroke-linecap="round"/></svg>Verified</span>
+        </div>
+        <div class="listing-name">Trek FX 3 Disc</div>
+        <div class="listing-meta">Road bike · Used · 2022</div>
+        <div class="listing-bottom">
+          <div class="listing-price">₱42,500</div>
+          <span class="listing-badge badge-green">Great deal</span>
+        </div>
+      </div>
+    </div>
+    <div class="listing-card">
+      <div class="listing-img" style="background:#E1F5EE">
+        <svg width="100" height="80" viewBox="0 0 100 80" fill="none"><circle cx="22" cy="58" r="18" stroke="#0F6E56" stroke-width="2.5"/><circle cx="22" cy="58" r="5" fill="#0F6E56"/><circle cx="78" cy="58" r="18" stroke="#0F6E56" stroke-width="2.5"/><circle cx="78" cy="58" r="5" fill="#0F6E56"/><path d="M22 58L36 22h28l14 36" stroke="#0F6E56" stroke-width="2" stroke-linecap="round"/><path d="M36 22l10-16h18" stroke="#0F6E56" stroke-width="2" stroke-linecap="round"/><path d="M14 36h18" stroke="#0F6E56" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="listing-body">
+        <div class="seller-row">
+          <div class="seller-avatar" style="background:#E1F5EE;color:#085041">MR</div>
+          <div class="seller-name">Marax Rider</div>
+          <span class="verified-badge"><svg width="7" height="7" viewBox="0 0 7 7" fill="none"><path d="M1 3.5l2 2 3-3" stroke="#185FA5" stroke-width="1.1" stroke-linecap="round"/></svg>Verified</span>
+        </div>
+        <div class="listing-name">Polygon Siskiu MTB</div>
+        <div class="listing-meta">MTB · Used · 2023</div>
+        <div class="listing-bottom">
+          <div class="listing-price">₱28,000</div>
+          <span class="listing-badge badge-blue">Verified seller</span>
+        </div>
+      </div>
+    </div>
+    <div class="listing-card">
+      <div class="listing-img" style="background:#EEEDFE">
+        <svg width="100" height="80" viewBox="0 0 100 80" fill="none"><circle cx="22" cy="58" r="18" stroke="#534AB7" stroke-width="2.5"/><circle cx="78" cy="58" r="18" stroke="#534AB7" stroke-width="2.5"/><path d="M22 58L36 26h28l14 32" stroke="#534AB7" stroke-width="2" stroke-linecap="round"/><path d="M36 26l10-14h18" stroke="#534AB7" stroke-width="2" stroke-linecap="round"/><circle cx="50" cy="26" r="6" stroke="#534AB7" stroke-width="2"/></svg>
+      </div>
+      <div class="listing-body">
+        <div class="seller-row">
+          <div class="seller-avatar" style="background:#EEEDFE;color:#534AB7">KL</div>
+          <div class="seller-name">Karl Lim</div>
+          <span class="verified-badge"><svg width="7" height="7" viewBox="0 0 7 7" fill="none"><path d="M1 3.5l2 2 3-3" stroke="#185FA5" stroke-width="1.1" stroke-linecap="round"/></svg>Verified</span>
+        </div>
+        <div class="listing-name">Shimano 105 Groupset</div>
+        <div class="listing-meta">Road parts · Used</div>
+        <div class="listing-bottom">
+          <div class="listing-price">₱8,500</div>
+          <span class="listing-badge badge-green">Fair deal</span>
+        </div>
+      </div>
+    </div>
+    <div class="listing-card">
+      <div class="listing-img" style="background:#FAEEDA">
+        <svg width="100" height="80" viewBox="0 0 100 80" fill="none"><circle cx="22" cy="58" r="18" stroke="#854F0B" stroke-width="2.5"/><circle cx="78" cy="58" r="18" stroke="#854F0B" stroke-width="2.5"/><path d="M22 58L36 28h28l14 30" stroke="#854F0B" stroke-width="2" stroke-linecap="round"/><path d="M36 28l10-12h18" stroke="#854F0B" stroke-width="2" stroke-linecap="round"/><path d="M12 42h18M70 42h18" stroke="#854F0B" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="listing-body">
+        <div class="seller-row">
+          <div class="seller-avatar" style="background:#FAEEDA;color:#854F0B">AS</div>
+          <div class="seller-name">Ana Santos</div>
+          <span class="verified-badge"><svg width="7" height="7" viewBox="0 0 7 7" fill="none"><path d="M1 3.5l2 2 3-3" stroke="#185FA5" stroke-width="1.1" stroke-linecap="round"/></svg>Verified</span>
+        </div>
+        <div class="listing-name">Carbon Fork 700c</div>
+        <div class="listing-meta">Road parts · New</div>
+        <div class="listing-bottom">
+          <div class="listing-price">₱4,200</div>
+          <span class="listing-badge badge-blue">New arrival</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="listings-cta">
+    <button class="btn-primary" style="padding:12px 32px;font-size:14px;border-radius:30px">View all listings</button>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="section-header">
+    <div class="section-tag" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8)">How it works</div>
+    <h2 class="section-title">Up and riding in 4 steps</h2>
+    <p class="section-sub">Getting started on BikeHub takes less than 5 minutes.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-title">Create account</div><div class="step-desc">Sign up as a rider, seller, or bike shop and complete your profile.</div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-title">Get verified</div><div class="step-desc">Submit your ID and pass our trust check to earn the verified badge.</div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-title">Browse or list</div><div class="step-desc">Search personalized results or post your bike and components for sale.</div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-title">Trade safely</div><div class="step-desc">Connect, agree on price with smart pricing guidance, and ride off happy.</div></div>
+  </div>
+</section>
+
+<section class="verified-section" id="verified">
+  <div class="verified-inner">
+    <div class="verified-text">
+      <div class="section-tag">Verified accounts</div>
+      <h2>Trade with people you can trust</h2>
+      <p>Every BikeHub seller earns a trust score through identity verification, transaction history, and community ratings. You'll always know exactly who you're dealing with.</p>
+      <button class="btn-primary" style="padding:12px 24px;font-size:14px;border-radius:30px">View verified sellers</button>
+    </div>
+    <div>
+      <div class="trust-card">
+        <div class="trust-avatar" style="background:#E6F1FB;color:#0C447C">JS</div>
+        <div class="trust-info">
+          <div class="trust-name">Janer Smith <span class="verified-badge"><svg width="7" height="7" viewBox="0 0 7 7" fill="none"><path d="M1 3.5l2 2 3-3" stroke="#185FA5" stroke-width="1.1" stroke-linecap="round"/></svg>Verified</span></div>
+          <div class="trust-sub">Custom bike builder · CMU area</div>
+          <div class="trust-stats"><span class="trust-stat"><b>48</b> listings</span><span class="trust-stat"><b>4.9★</b> rating</span><span class="trust-stat"><b>2 yrs</b> active</span></div>
+        </div>
+        <div class="trust-score-wrap">
+          <div class="trust-score">94</div>
+          <div class="trust-score-label">trust score</div>
+          <div class="trust-bar-wrap"><div class="trust-bar-track"><div class="trust-bar-fill" style="width:94%"></div></div></div>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-avatar" style="background:#E1F5EE;color:#085041">MR</div>
+        <div class="trust-info">
+          <div class="trust-name">Marax Rider <span class="verified-badge"><svg width="7" height="7" viewBox="0 0 7 7" fill="none"><path d="M1 3.5l2 2 3-3" stroke="#185FA5" stroke-width="1.1" stroke-linecap="round"/></svg>Verified</span></div>
+          <div class="trust-sub">Local rider · Bukidnon</div>
+          <div class="trust-stats"><span class="trust-stat"><b>22</b> trades</span><span class="trust-stat"><b>4.7★</b> rating</span><span class="trust-stat"><b>1 yr</b> active</span></div>
+        </div>
+        <div class="trust-score-wrap">
+          <div class="trust-score">88</div>
+          <div class="trust-score-label">trust score</div>
+          <div class="trust-bar-wrap"><div class="trust-bar-track"><div class="trust-bar-fill" style="width:88%"></div></div></div>
+        </div>
+      </div>
+      <div class="trust-card" style="opacity:0.5">
+        <div class="trust-avatar" style="background:#F1EFE8;color:#5F5E5A">KL</div>
+        <div class="trust-info">
+          <div class="trust-name">Karl Lim <span style="font-size:10px;background:#F1EFE8;color:#888;padding:2px 8px;border-radius:8px">Pending</span></div>
+          <div class="trust-sub">Bike shop · CDO</div>
+          <div class="trust-stats"><span class="trust-stat"><b>5</b> listings</span><span class="trust-stat">Awaiting docs</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing-section" id="pricing">
+  <div class="pricing-inner">
+    <div>
+      <div class="price-card">
+        <div class="price-card-top">
+          <div><div class="price-item-name">Shimano 105 groupset</div><div class="price-item-sub">Road bike · Used</div></div>
+          <div style="text-align:right"><div class="price-amount">₱8,500</div><div class="price-original">₱11,000</div></div>
+        </div>
+        <div class="price-range-wrap">
+          <div class="price-range-labels"><span>Low ₱6k</span><span>Market avg</span><span>High ₱12k</span></div>
+          <div class="price-track"><div class="price-fill" style="left:22%;width:54%"></div><div class="price-dot" style="left:calc(45% - 6px)"></div></div>
+        </div>
+        <div class="price-insight insight-good">✓ Fair deal — within market range</div>
+      </div>
+      <div class="price-card">
+        <div class="price-card-top">
+          <div><div class="price-item-name">Carbon fork 700c</div><div class="price-item-sub">MTB · New</div></div>
+          <div style="text-align:right"><div class="price-amount">₱4,200</div><div style="font-size:11px;background:#E1F5EE;color:#085041;padding:2px 8px;border-radius:8px;font-weight:500">+12% above avg</div></div>
+        </div>
+        <div class="price-range-wrap">
+          <div class="price-range-labels"><span>Low ₱2k</span><span>Market avg</span><span>High ₱5k</span></div>
+          <div class="price-track"><div class="price-fill" style="left:15%;width:65%"></div><div class="price-dot" style="left:calc(72% - 6px)"></div></div>
+        </div>
+        <div class="price-insight insight-warn">⚠ Slightly above average — consider negotiating</div>
+      </div>
+      <div class="price-card">
+        <div class="price-card-top">
+          <div><div class="price-item-name">Maxxis Minion tire</div><div class="price-item-sub">27.5" · New</div></div>
+          <div style="text-align:right"><div class="price-amount">₱1,800</div><div style="font-size:11px;background:#E1F5EE;color:#085041;padding:2px 8px;border-radius:8px;font-weight:500">Best price</div></div>
+        </div>
+        <div class="price-range-wrap">
+          <div class="price-range-labels"><span>Low ₱1.5k</span><span>Market avg</span><span>High ₱3k</span></div>
+          <div class="price-track"><div class="price-fill" style="left:10%;width:70%"></div><div class="price-dot" style="left:calc(18% - 6px)"></div></div>
+        </div>
+        <div class="price-insight insight-best">🎉 Great deal — below market average</div>
+      </div>
+    </div>
+    <div class="verified-text">
+      <div class="section-tag">Smart pricing</div>
+      <h2 style="font-family:'DM Serif Display',serif;font-size:36px;margin-bottom:16px">Never overpay again</h2>
+      <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;margin-bottom:24px">BikeHub's AI analyzes real market data from hundreds of local listings to give you instant price guidance — so every deal is a fair one.</p>
+      <button class="btn-primary" style="padding:12px 24px;font-size:14px;border-radius:30px">See how it works</button>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Ready to ride the BikeHub?</h2>
+  <p>Join hundreds of riders and sellers already trading safely in CMU, Bukidnon.</p>
+  <div class="cta-btns">
+    <button class="hero-btn-main">Create free account</button>
+    <button class="hero-btn-sec">Browse listings</button>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="footer-logo"><span class="blue">Bike</span><span class="white">Hub</span></div>
+    <div class="footer-tagline">Connect. Trade. Ride. · CMU, Bukidnon</div>
+  </div>
+  <div class="footer-links">
+    <a href="#">Features</a>
+    <a href="#">Listings</a>
+    <a href="#">Verified</a>
+    <a href="#">Smart Pricing</a>
+    <a href="#">About</a>
+  </div>
+  <div class="footer-copy">© 2025 BikeHub. All rights reserved.</div>
+</footer>
+
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
